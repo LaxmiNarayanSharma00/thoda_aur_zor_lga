@@ -1,0 +1,6 @@
+thoda_aur_zor_lga/
+__pycache__/
+*.pyc
+*.db
+.env
+.DS_Store

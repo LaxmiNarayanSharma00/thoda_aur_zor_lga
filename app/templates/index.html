@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="text-center py-12 bg-white mb-8 rounded-lg shadow-sm border border-gray-100">
+    <h1 class="text-4xl font-extrabold text-gray-900 mb-4">Master Your College Journey</h1>
+    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        From CGPA to your first job. No fluff, just the hard-earned lessons I wish I knew earlier.
+    </p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+    {% for article in articles %}
+    <div class="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden flex flex-col">
+        <div class="p-6 flex-grow">
+            <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full uppercase font-semibold tracking-wide mb-2">
+                {{ article.category }}
+            </span>
+            
+            <h2 class="text-xl font-bold text-gray-800 mb-3">
+                {{ article.title }}
+            </h2>
+            
+            <p class="text-gray-600 text-sm mb-4 line-clamp-3">
+                {{ article.content[:150] }}...
+            </p>
+        </div>
+
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex justify-between items-center">
+            <span class="text-xs text-gray-500">
+                {{ article.created_at.strftime('%b %d, %Y') }}
+            </span>
+            <a href="/article/{{ article.slug }}" class="text-blue-600 font-semibold text-sm hover:underline">
+                Read Guide &rarr;
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-span-3 text-center py-10 text-gray-500">
+        <p>No guides found yet. Check back soon!</p>
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
